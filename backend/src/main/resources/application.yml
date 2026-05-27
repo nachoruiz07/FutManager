@@ -1,0 +1,23 @@
+server:
+  port: 48732
+
+spring:
+  application:
+    name: futmanager
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/futmanagerdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${SPRING_DATASOURCE_USERNAME:futadmin}
+    password: ${SPRING_DATASOURCE_PASSWORD:FutPass_2026_XYZ}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+# CORS config allowing frontend
+cors:
+  allowed-origins: "http://localhost:43871"
