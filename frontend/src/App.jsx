@@ -1,13 +1,18 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { Users, Shield, LayoutGrid } from 'lucide-react';
+import { Users, Shield, LayoutGrid, Activity, Info } from 'lucide-react';
 
 import PlayersPage from './pages/PlayersPage';
 import PlayerForm from './pages/PlayerForm';
 import TeamsPage from './pages/TeamsPage';
 import TeamForm from './pages/TeamForm';
 import SquadPage from './pages/SquadPage';
+import DiagnosticDashboard from './pages/DiagnosticDashboard';
+import ProjectInfo from './pages/ProjectInfo';
+import GlobalSearch from './components/GlobalSearch';
 import { ToastProvider } from './components/Toast';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const NavItem = ({ to, icon, label }) => {
   const location = useLocation();
@@ -25,6 +30,8 @@ const Navigation = () => {
       <NavItem to="/" icon={<Users size={20} />} label="Players" />
       <NavItem to="/teams" icon={<Shield size={20} />} label="Clubs" />
       <NavItem to="/plantilla" icon={<LayoutGrid size={20} />} label="Plantilla" />
+      <NavItem to="/tests" icon={<Activity size={20} />} label="Tests & Diagnóstico" />
+      <NavItem to="/about" icon={<Info size={20} />} label="Acerca del Proyecto" />
     </nav>
   );
 };
@@ -34,9 +41,12 @@ function App() {
     <ToastProvider>
       <Router>
         <div className="app-container">
-          <h1 className="title gradient-text animate-fade-in">
-            EA FC Manager
-          </h1>
+          <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <h1 className="title gradient-text animate-fade-in" style={{ margin: 0 }}>
+              EA FC Manager
+            </h1>
+            <GlobalSearch />
+          </header>
           
           <Navigation />
 
@@ -51,9 +61,12 @@ function App() {
               <Route path="/team/edit/:id" element={<TeamForm />} />
 
               <Route path="/plantilla" element={<SquadPage />} />
+              <Route path="/tests" element={<DiagnosticDashboard />} />
+              <Route path="/about" element={<ProjectInfo />} />
             </Routes>
           </main>
         </div>
+        <ToastContainer theme="dark" position="bottom-right" />
       </Router>
     </ToastProvider>
   );

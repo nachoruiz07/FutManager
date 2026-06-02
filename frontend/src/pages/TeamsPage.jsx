@@ -61,11 +61,11 @@ const TeamsPage = () => {
           {teams.map((team, idx) => (
             <div className="card animate-fade-in" style={{ animationDelay: `${(idx % 10) * 0.1}s`, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }} key={team.id}>
               <img 
-                src={`https://ui-avatars.com/api/?name=${team.name?.charAt(0) || 'C'}&background=0f1015&color=E8C15A&size=80&rounded=true&bold=true`}
+                src={`https://ui-avatars.com/api/?name=${team.name?.charAt(0) || 'C'}&background=0f1015&color=E8C15A&size=140&rounded=true&bold=true`}
                 alt="Club Crest"
-                style={{ marginBottom: '1rem', border: '2px solid var(--primary-gold)', boxShadow: '0 0 15px rgba(232, 193, 90, 0.3)', borderRadius: '50%' }}
+                style={{ marginBottom: '1.2rem', border: '3px solid var(--primary-gold)', boxShadow: '0 0 25px rgba(232, 193, 90, 0.6)', borderRadius: '50%' }}
               />
-              <h3 className="gradient-text" style={{ fontSize: '1.8rem', marginBottom: '0.5rem', fontWeight: 800 }}>
+              <h3 className="gradient-text" style={{ fontSize: '2rem', marginBottom: '0.5rem', fontWeight: 800 }}>
                 {team.name}
               </h3>
               <div className="badge">{team.league}</div>

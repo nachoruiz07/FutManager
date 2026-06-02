@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getPlayer, createPlayer, updatePlayer, getTeams } from '../api/client';
 import { useToast } from '../components/Toast';
+import FUTCard from '../components/FUTCard';
 
 const PlayerForm = () => {
   const { id } = useParams();
@@ -78,12 +79,21 @@ const PlayerForm = () => {
   };
 
   return (
-    <div className="glass animate-fade-in" style={{ maxWidth: '650px', margin: '0 auto', padding: '2.5rem', borderRadius: 'var(--radius-lg)' }}>
-      <h2 style={{ marginBottom: '2rem', textAlign: 'center', fontSize: '2rem' }} className="gradient-text">
-        {id ? '✏️ Edit Player Profile' : '✨ Scout New Player'}
-      </h2>
+    <div className="animate-fade-in" style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap', alignItems: 'flex-start', maxWidth: '1100px', margin: '0 auto' }}>
       
-      <form onSubmit={handleSubmit}>
+      <div style={{ flex: '1', minWidth: '300px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <h3 style={{ marginBottom: '1.5rem', color: 'var(--text-muted)' }}>Live Preview</h3>
+        <div style={{ transform: 'scale(1.2)', transformOrigin: 'top center', pointerEvents: 'none', marginBottom: '80px' }}>
+          <FUTCard player={formData} />
+        </div>
+      </div>
+
+      <div className="glass" style={{ flex: '2', minWidth: '400px', padding: '2.5rem', borderRadius: 'var(--radius-lg)' }}>
+        <h2 style={{ marginBottom: '2rem', textAlign: 'center', fontSize: '2rem' }} className="gradient-text">
+          {id ? '✏️ Edit Player Profile' : '✨ Scout New Player'}
+        </h2>
+        
+        <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label className="form-label">Player Name</label>
           <input type="text" name="name" className="form-control" value={formData.name} onChange={handleChange} required placeholder="e.g. Lionel Messi" />
@@ -137,7 +147,8 @@ const PlayerForm = () => {
             {loading ? 'Processing Transfer...' : (id ? 'Confirm Updates' : 'Sign Player')}
           </button>
         </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 };
