@@ -1,5 +1,7 @@
 package com.futmanager.backend.controller;
 
+import com.futmanager.backend.dto.TestResultDTO;
+import com.futmanager.backend.service.TestDiagnosticService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -8,6 +10,7 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -17,6 +20,7 @@ import java.util.Map;
 public class HealthController {
 
     private final DataSource dataSource;
+    private final TestDiagnosticService testDiagnosticService;
 
     @GetMapping("/health")
     public ResponseEntity<Map<String, Object>> healthCheck() {
@@ -36,5 +40,10 @@ public class HealthController {
         }
         
         return ResponseEntity.ok(status);
+    }
+
+    @GetMapping("/diagnostic/tests")
+    public ResponseEntity<List<TestResultDTO>> getDiagnosticTests() {
+        return ResponseEntity.ok(testDiagnosticService.getUnitTestResults());
     }
 }

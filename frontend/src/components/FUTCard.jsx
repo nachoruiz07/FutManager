@@ -37,10 +37,35 @@ const FUTCard = ({ player, actions = false, onDelete }) => {
                 </div>
                 <div className="ea-image-box">
                   {hasRealImage ? (
-                    <img src={player.imageUrl} alt={player.name} className="ea-player-img" />
+                    <img 
+                      src={player.imageUrl} 
+                      alt={player.name} 
+                      className="ea-player-img" 
+                      style={{ 
+                        width: '100%', 
+                        height: '100%', 
+                        objectFit: 'cover', 
+                        objectPosition: 'top center' 
+                      }} 
+                    />
                   ) : (
-                    <div style={{ position: 'absolute', bottom: '0', left: '-15px', width: '130%', height: '140%', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', paddingBottom: '5px' }}>
-                      <User size={130} color="#e2e8f0" strokeWidth={1.5} style={{ filter: 'drop-shadow(-5px 10px 10px rgba(0, 0, 0, 0.6))' }} />
+                    <div style={{ 
+                      position: 'absolute', 
+                      bottom: '0', 
+                      left: '0', 
+                      width: '100%', 
+                      height: '100%', 
+                      display: 'flex', 
+                      justifyContent: 'center', 
+                      alignItems: 'flex-end', 
+                      background: 'linear-gradient(to top, rgba(0,0,0,0.2), transparent)'
+                    }}>
+                      <User 
+                        size={120} 
+                        color="#cbd5e1" 
+                        strokeWidth={1} 
+                        style={{ filter: 'drop-shadow(0 5px 15px rgba(0,0,0,0.5))' }} 
+                      />
                     </div>
                   )}
                 </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { Users, Shield, LayoutGrid, Activity, Info } from 'lucide-react';
+import { Users, Shield, LayoutGrid, Activity, Info, Zap } from 'lucide-react';
 
 import PlayersPage from './pages/PlayersPage';
 import PlayerForm from './pages/PlayerForm';
@@ -9,6 +9,7 @@ import TeamForm from './pages/TeamForm';
 import SquadPage from './pages/SquadPage';
 import DiagnosticDashboard from './pages/DiagnosticDashboard';
 import ProjectInfo from './pages/ProjectInfo';
+import DashboardPage from './pages/DashboardPage';
 import GlobalSearch from './components/GlobalSearch';
 import { ToastProvider } from './components/Toast';
 import { ToastContainer } from 'react-toastify';
@@ -27,10 +28,11 @@ const NavItem = ({ to, icon, label }) => {
 const Navigation = () => {
   return (
     <nav className="nav animate-fade-in" style={{ animationDelay: '0.1s' }}>
-      <NavItem to="/" icon={<Users size={20} />} label="Players" />
+      <NavItem to="/" icon={<LayoutGrid size={20} />} label="Dashboard" />
+      <NavItem to="/players" icon={<Users size={20} />} label="Players" />
       <NavItem to="/teams" icon={<Shield size={20} />} label="Clubs" />
-      <NavItem to="/plantilla" icon={<LayoutGrid size={20} />} label="Plantilla" />
-      <NavItem to="/tests" icon={<Activity size={20} />} label="Tests & Diagnóstico" />
+      <NavItem to="/plantilla" icon={<Activity size={20} />} label="Plantilla" />
+      <NavItem to="/tests" icon={<Zap size={20} />} label="Tests & Diagnóstico" />
       <NavItem to="/about" icon={<Info size={20} />} label="Acerca del Proyecto" />
     </nav>
   );
@@ -52,7 +54,8 @@ function App() {
 
           <main className="animate-fade-in" style={{ animationDelay: '0.2s', position: 'relative', zIndex: 1 }}>
             <Routes>
-              <Route path="/" element={<PlayersPage />} />
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/players" element={<PlayersPage />} />
               <Route path="/player/new" element={<PlayerForm />} />
               <Route path="/player/edit/:id" element={<PlayerForm />} />
               
