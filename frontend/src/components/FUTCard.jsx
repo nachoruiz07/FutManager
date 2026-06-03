@@ -1,5 +1,5 @@
 import React from 'react';
-import { Edit, Trash2 } from 'lucide-react';
+import { Edit, Trash2, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const FUTCard = ({ player, actions = false, onDelete }) => {
@@ -16,7 +16,7 @@ const FUTCard = ({ player, actions = false, onDelete }) => {
   const flagCode = player.country || popularCountries[pseudoRank];
   
   // High res dynamic player images & crests
-  const avatarUrl = player.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(player.name)}&background=transparent&color=fff&size=400&bold=true`;
+  const hasRealImage = !!player.imageUrl;
   const teamInitial = player.teamName ? player.teamName.charAt(0) : 'F';
   const crestUrl = `https://ui-avatars.com/api/?name=${teamInitial}&background=transparent&color=fff&size=100&bold=true`;
 
@@ -36,7 +36,13 @@ const FUTCard = ({ player, actions = false, onDelete }) => {
                   <div className="ea-crest"><img src={crestUrl} alt="crest" /></div>
                 </div>
                 <div className="ea-image-box">
-                  <img src={avatarUrl} alt={player.name} className="ea-player-img" />
+                  {hasRealImage ? (
+                    <img src={player.imageUrl} alt={player.name} className="ea-player-img" />
+                  ) : (
+                    <div style={{ position: 'absolute', bottom: '0', left: '-15px', width: '130%', height: '140%', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', paddingBottom: '5px' }}>
+                      <User size={130} color="#e2e8f0" strokeWidth={1.5} style={{ filter: 'drop-shadow(-5px 10px 10px rgba(0, 0, 0, 0.6))' }} />
+                    </div>
+                  )}
                 </div>
               </div>
 

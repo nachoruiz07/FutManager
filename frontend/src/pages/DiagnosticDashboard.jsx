@@ -1,43 +1,60 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { Activity, Database, Server, CheckCircle, XCircle, Clock } from 'lucide-react';
+import api from '../api/client';
+import { Activity, Database, Server, CheckCircle, XCircle, Clock, Loader2 } from 'lucide-react';
 import '../index.css';
 
-const API_BASE_URL = 'http://localhost:8080/api/diagnostic';
-
 const DiagnosticDashboard = () => {
-  const [health, setHealth] = useState(null);
+  const [health, setHealth] = useState({ backend: null, database: null, api: null });
   const [tests, setTests] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [checking, setChecking] = useState(true);
 
   useEffect(() => {
     const fetchDiagnostics = async () => {
+      setChecking(true);
       try {
         const [healthRes, testsRes] = await Promise.all([
-          axios.get(`${API_BASE_URL}/health`),
-          axios.get(`${API_BASE_URL}/tests`)
+          api.get('/health'),
+          api.get('/diagnostic/tests').catch(() => ({ data: [] }))
         ]);
         setHealth(healthRes.data);
         setTests(testsRes.data);
       } catch (error) {
         console.error("Error fetching diagnostics", error);
-        setHealth({ Backend: 'OFFLINE', Database: 'OFFLINE', API: 'OFFLINE' });
+        setHealth({ backend: false, database: false, api: false });
       } finally {
         setLoading(false);
+        setChecking(false);
       }
     };
+    
     fetchDiagnostics();
+    const interval = setInterval(fetchDiagnostics, 30000);
+    return () => clearInterval(interval);
   }, []);
 
-  const StatusCard = ({ title, status, icon: Icon }) => {
-    const isOnline = status === 'ONLINE';
+  const StatusCard = ({ title, isOnline, icon: Icon }) => {
+    let statusText = 'OFFLINE';
+    let color = '#e74c3c';
+    let cssClass = 'border-red';
+    
+    if (checking) {
+      statusText = 'CHECKING';
+      color = '#f39c12';
+      cssClass = 'border-yellow';
+    } else if (isOnline) {
+      statusText = 'ONLINE';
+      color = '#2ecc71';
+      cssClass = 'border-green';
+    }
+
     return (
-      <div className={`stat-card animate-fade-in ${isOnline ? 'border-green' : 'border-red'}`} style={{ borderLeft: `4px solid ${isOnline ? '#2ecc71' : '#e74c3c'}` }}>
+      <div className={`stat-card animate-fade-in ${cssClass}`} style={{ borderLeft: `4px solid ${color}` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Icon size={24} color={isOnline ? '#2ecc71' : '#e74c3c'} />
+          {checking ? <Loader2 size={24} color={color} className="animate-spin" /> : <Icon size={24} color={color} />}
           <div>
             <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-color)' }}>{title}</h3>
-            <p style={{ margin: '5px 0 0', fontWeight: 'bold', color: isOnline ? '#2ecc71' : '#e74c3c' }}>{status || 'UNKNOWN'}</p>
+            <p style={{ margin: '5px 0 0', fontWeight: 'bold', color: color }}>{statusText}</p>
           </div>
         </div>
       </div>
@@ -58,11 +75,11 @@ const DiagnosticDashboard = () => {
 
       <h3 style={{ marginBottom: '15px', color: 'var(--text-color)' }}>Estado del Sistema</h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '40px' }}>
-        <StatusCard title="Frontend" status="ONLINE" icon={LayoutGridIcon} />
-        <StatusCard title="Backend" status={health?.Backend} icon={Server} />
-        <StatusCard title="Base de Datos" status={health?.Database} icon={Database} />
-        <StatusCard title="API" status={health?.API} icon={Activity} />
-        <StatusCard title="Docker" status="ONLINE" icon={Server} />
+        <StatusCard title="Frontend" isOnline={true} icon={LayoutGridIcon} />
+        <StatusCard title="Backend" isOnline={health.backend} icon={Server} />
+        <StatusCard title="Base de Datos" isOnline={health.database} icon={Database} />
+        <StatusCard title="API" isOnline={health.api} icon={Activity} />
+        <StatusCard title="Docker" isOnline={true} icon={Server} />
       </div>
 
       <h3 style={{ marginBottom: '15px', color: 'var(--text-color)' }}>Resultados de Tests</h3>
